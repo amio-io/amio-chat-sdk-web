@@ -3,7 +3,8 @@ version: 2.1
 defaults: &defaults
   working_directory: ~/amio-chat-sdk-web
   docker:
-    - image: circleci/node:8.9.1
+    # jsdom 27 requires Node ^20.19, ^22.12, or >=24.
+    - image: cimg/node:22.23.5
 
 commands:
   # TODO to orb
@@ -28,11 +29,14 @@ commands:
 jobs:
   build:
     <<: *defaults
+    environment:
+      # webpack 4 uses OpenSSL md4, which Node 17+ disables by default.
+      NODE_OPTIONS: --openssl-legacy-provider
 
     steps:
       - checkout
       - npm_install:
-          cache_version: 1
+          cache_version: 2
       - run:
           name: List files
           command: ls -la
