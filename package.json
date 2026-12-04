@@ -34,7 +34,8 @@
   },
   "overrides": {
     "xmlhttprequest-ssl": "1.6.3",
-    "ws": "6.2.4"
+    "ws": "6.2.4",
+    "lodash": "4.17.23"
   },
   "devDependencies": {
     "@babel/cli": "7.2.3",
